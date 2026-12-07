@@ -109,5 +109,5 @@
 
 | RF | Classe | Sequência | Teste |
 | --- | --- | --- | --- |
-| RF-G03-01 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-02 | pendente (M2) | pendente (M2) | pendente (M3) |
+| RF-G03-01 | Teleorientacao | DS-G03-01 | CT-G03-08 |
+| RF-G03-02 | Teleorientacao, PublicacaoEvento | DS-G03-01 | CT-G03-08 |

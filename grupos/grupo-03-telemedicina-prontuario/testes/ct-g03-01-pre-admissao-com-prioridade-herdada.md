@@ -45,7 +45,10 @@ Garante que o pedido C3 sai com os seis campos obrigatórios e com a `prioridade
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ADR-G03-01 (prioridade herdada e
+somente leitura); DS-G03-02 (validação local e publicação do C3 com os seis campos); UC-G03-03 e
+UC-G03-05; dicionário de dados, seções 2.1 e 2.7; matriz de rastreabilidade, linhas RF-G03-09 e
+RF-G03-10.
 
 ## Critério de aceite
 

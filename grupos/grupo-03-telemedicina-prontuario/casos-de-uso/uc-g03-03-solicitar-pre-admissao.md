@@ -116,6 +116,6 @@
 
 | RF | Classe | Sequência | Teste |
 | --- | --- | --- | --- |
-| RF-G03-09 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-10 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-11 | pendente (M2) | pendente (M2) | pendente (M3) |
+| RF-G03-09 | PreAdmissao, Prontuario, RegistroSinaisVitais | DS-G03-02, ME-G03-02, DA-G03-01 | CT-G03-01 |
+| RF-G03-10 | PreAdmissao, Prontuario | DS-G03-02, DA-G03-01 | CT-G03-01, CT-G03-02 |
+| RF-G03-11 | PreAdmissao | DS-G03-03, ME-G03-02 | CT-G03-03 |

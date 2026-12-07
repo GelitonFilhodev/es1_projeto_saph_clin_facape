@@ -41,7 +41,9 @@ Garante que nenhum C3 incompleto é enviado a G4 e que o campo faltante é indic
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ME-G03-02, transição `RASCUNHO` com
+validação reprovada; DA-G03-01, decisões de sinais vitais, prioridade, necessidade, ETA e conexão;
+UC-G03-05, fluxos de exceção FE-01 e FE-02; UC-G03-03, FE-02.
 
 ## Critério de aceite
 

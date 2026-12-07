@@ -23,7 +23,7 @@
 | ID | Caso de uso | Ator primário | Especificação | Relacionamento | RFs |
 | --- | --- | --- | --- | --- | --- |
 | UC-G03-01 | Registrar Teleorientação | MedicoRegulador | completa | autônomo | RF-G03-01, RF-G03-02 |
-| UC-G03-02 | Preencher Ficha Pré-Hospitalar | EquipeIntervencao | completa | base de três `<<extend>>` | RF-G03-03, RF-G03-04, RF-G03-05, RF-G03-07 |
+| UC-G03-02 | Registrar Ficha Pré-Hospitalar | EquipeIntervencao | completa | base de três `<<extend>>` | RF-G03-03, RF-G03-04, RF-G03-05, RF-G03-07 |
 | UC-G03-03 | Solicitar Pré-Admissão | MedicoRegulador | completa (fluxo crítico) | `<<include>>` UC-G03-05 | RF-G03-09, RF-G03-10, RF-G03-11 |
 | UC-G03-04 | Registrar Recusa de Atendimento | EquipeIntervencao | completa | `<<extend>>` UC-G03-02 | RF-G03-12, RF-G03-13 |
 | UC-G03-05 | Validar Prioridade | Sistema | completa | incluído por UC-G03-03 | RF-G03-10 |
@@ -51,5 +51,5 @@ sincronização pendente. Se fossem `<<include>>`, qualquer preenchimento teria 
 
 - **Objetivo:** registrar o fármaco administrado e publicar o C4 `consumo_farmaco` para G5.
 - **Dados:** `item_id`, `lote`, `quantidade`, `via`, `horario`, `responsavel_id`, `prontuario_id`.
-- **Fluxo:** ver FA-02 de [`uc-g03-02`](uc-g03-02-preencher-ficha-pre-hospitalar.md).
+- **Fluxo:** ver FA-02 de [`uc-g03-02`](uc-g03-02-registrar-ficha-pre-hospitalar.md).
 - **Exceção principal:** lote ausente bloqueia a gravação e o C4 não sai. A baixa de estoque é de G5.

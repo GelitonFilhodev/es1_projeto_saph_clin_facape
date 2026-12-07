@@ -41,7 +41,9 @@ Garante que a negativa de G4 é registrada com o motivo, que nada da ficha se pe
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ME-G03-02, transição `ENVIADA` para
+`NEGADA` com motivo; ME-G03-01, retorno de `AGUARDANDO_LEITO` para `EM_PREENCHIMENTO`; DS-G03-03, ramo
+de leito negado; UC-G03-03, FE-01.
 
 ## Critério de aceite
 

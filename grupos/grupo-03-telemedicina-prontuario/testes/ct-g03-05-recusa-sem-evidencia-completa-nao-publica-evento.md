@@ -44,7 +44,9 @@ Garante que só a recusa com assinatura, testemunha e ciência do regulador (RN-
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ADR-G03-04 (três evidências e estado
+`NAO_ASSINADA`); ME-G03-03, transições de `RASCUNHO` para `ASSINADA` e `NAO_ASSINADA`; DS-G03-05;
+DA-G03-02; UC-G03-04, FA-02 e FE-01.
 
 ## Critério de aceite
 

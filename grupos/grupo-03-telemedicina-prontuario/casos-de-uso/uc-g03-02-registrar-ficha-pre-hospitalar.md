@@ -1,4 +1,4 @@
-# UC-G03-02 — Preencher Ficha Pré-Hospitalar
+# UC-G03-02 — Registrar Ficha Pré-Hospitalar
 
 ## Identificação
 
@@ -120,7 +120,7 @@
 
 | RF | Classe | Sequência | Teste |
 | --- | --- | --- | --- |
-| RF-G03-03 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-04 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-05 | pendente (M2) | pendente (M2) | pendente (M3) |
-| RF-G03-07 | pendente (M2) | pendente (M2) | pendente (M3) |
+| RF-G03-03 | Prontuario | DS-G03-04, ME-G03-01 | CT-G03-09 |
+| RF-G03-04 | RegistroClinico, RegistroSinaisVitais | DS-G03-04 | CT-G03-10 |
+| RF-G03-05 | RegistroClinico, Procedimento | DS-G03-04 | CT-G03-11 |
+| RF-G03-07 | RegistroClinico | DS-G03-04 | CT-G03-04 |

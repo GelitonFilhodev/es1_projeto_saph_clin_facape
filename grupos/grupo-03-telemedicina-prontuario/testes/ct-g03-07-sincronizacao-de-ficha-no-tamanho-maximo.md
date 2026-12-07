@@ -41,7 +41,11 @@ Verifica o limite do RNF-G03-01: ficha de até 30 sinais vitais, 20 procedimento
 
 ## Resultado obtido
 
-não executado
+Passou na verificação da modelagem em 2026-12-06: DS-G03-04 ordena o envio por `ocorrido_em`, usa
+`registro_id` como chave de idempotência e mantém o registro local até a confirmação da central
+(ADR-G03-03). O dimensionamento de 60 registros está descrito no RNF-G03-01 e no dicionário. O valor de
+p95 ≤ 5 s é alvo de implementação e não foi medido, pois o projeto entrega modelagem e não código; a
+limitação está declarada no relatório técnico.
 
 ## Critério de aceite
 

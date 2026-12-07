@@ -4,7 +4,7 @@ skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam defaultFontName DejaVu Sans
 
-title G03 – Telemedicina e Prontuário Pré-Hospitalar: casos de uso (M1, v1.0)
+title G03 – Telemedicina e Prontuário Pré-Hospitalar: casos de uso (M3, v1.1)
 
 actor "MedicoRegulador" as regulador
 actor "EquipeIntervencao" as equipe
@@ -16,7 +16,7 @@ actor "Módulo G6 Auditoria" as g6 <<módulo>>
 
 rectangle "SAPH-Clin – M2 Telemedicina (G03)" {
   usecase "UC-G03-01\nRegistrar Teleorientação" as uc01
-  usecase "UC-G03-02\nPreencher Ficha\nPré-Hospitalar" as uc02
+  usecase "UC-G03-02\nRegistrar Ficha\nPré-Hospitalar" as uc02
   usecase "UC-G03-03\nSolicitar Pré-Admissão" as uc03
   usecase "UC-G03-04\nRegistrar Recusa\nde Atendimento" as uc04
   usecase "UC-G03-05\nValidar Prioridade" as uc05

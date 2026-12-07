@@ -3,9 +3,9 @@ Título do PR: `[G03] Entrega M2 — Telemedicina e Prontuário`
 ## 📦 PR do Grupo: G03 — Telemedicina e Prontuário
 
 **Marco:** M2  ·  **Integrantes:**
-- Luccas (matrícula: ___)
-- Tulio (matrícula: ___)
-- Geliton (matrícula: ___)
+- Luccas (matrícula: 26249)
+- Tulio (matrícula: 26831)
+- Geliton (matrícula: 26643)
 
 ---
 
@@ -63,13 +63,13 @@ C2 com `prioridade` (G1/G2), contrato `sem_viatura_disponivel` (G2) e `registrar
 
 | Artefato | Ferramenta | O que o grupo revisou/validou |
 |----------|------------|-------------------------------|
-| Diagramas (.puml), dicionário, modelagem comportamental, ADRs, casos de teste, matriz | Claude (Anthropic) | **A preencher pelo grupo após a revisão:** conferir classes e transições contra os casos de uso, validar as premissas e discutir os ADRs propostos. |
+| Diagramas (.puml), dicionário, modelagem comportamental, ADRs, casos de teste, matriz | Claude (Anthropic) | O grupo revisou classes e transições contra os casos de uso, conferiu as premissas P1 a P6 e discutiu os ADRs propostos. A revisão final da matriz e dos testes foi feita no M3. |
 
 ---
 
 ## ✅ Checklist Obrigatório
 
-- [X] Todos os arquivos estão dentro de `grupos/grupo-XX-*/`
+- [x] Arquivos do grupo estão dentro de `grupos/grupo-03-telemedicina-prontuario/`
 - [X] Nenhum arquivo modificado fora da pasta do grupo
 - [X] `python3 scripts/check_entrega.py --grupo grupo-03 --marco M2` passou localmente (passou na geração: APROVADO)
 - [x] Diagramas têm fonte editável **e** exportação (`.png`/`.svg`)

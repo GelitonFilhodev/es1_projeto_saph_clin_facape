@@ -42,7 +42,9 @@ Garante que o controle de perfil da RN-11 bloqueia quem não atende o paciente e
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: DS-G03-06 (acesso permitido e negado,
+ambos com evento); UC-G03-07, FE-01 e FE-02; dicionário de dados, seção 2.9 (evento sem conteúdo
+clínico); matriz, linhas RF-G03-14 e RF-G03-15.
 
 ## Critério de aceite
 

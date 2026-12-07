@@ -68,7 +68,7 @@
 
 ## Relacionamentos
 
-- `<<extend>>` **UC-G03-02 Preencher Ficha Pré-Hospitalar** (ponto de extensão PE-2): opcional, porque só ocorre se houve período sem conexão.
+- `<<extend>>` **UC-G03-02 Registrar Ficha Pré-Hospitalar** (ponto de extensão PE-2): opcional, porque só ocorre se houve período sem conexão.
 
 ## Dados manipulados
 

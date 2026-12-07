@@ -87,7 +87,7 @@
 
 ## Relacionamentos
 
-- `<<extend>>` **UC-G03-02 Preencher Ficha Pré-Hospitalar**: extensão opcional, disparada só quando um paciente consciente recusa o atendimento. Ponto de extensão: "recusa de atendimento".
+- `<<extend>>` **UC-G03-02 Registrar Ficha Pré-Hospitalar**: extensão opcional, disparada só quando um paciente consciente recusa o atendimento. Ponto de extensão: "recusa de atendimento".
 
 ## Dados manipulados
 

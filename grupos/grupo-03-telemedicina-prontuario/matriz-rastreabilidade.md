@@ -1,42 +1,43 @@
 # Matriz de Rastreabilidade — G03
 
-> Modelo em `docs/templates/matriz-rastreabilidade.md`. Célula sem informação é pendência: marcada como `pendente`.
-> Versão M2: caso de uso, classe, sequência e ADR completos; 7 casos de teste escritos (não executados), com RF-G03-01 a 06 ainda sem teste.
-> Requisitos em [`requisitos.md`](requisitos.md); classes em [`dicionario-de-dados.md`](dicionario-de-dados.md);
+> Versão M3. Os 15 requisitos funcionais e os 8 não funcionais têm caso de uso, classe, diagrama e caso
+> de teste. Os 15 casos de teste foram executados como verificação sobre a modelagem (não há código):
+> cada `testes/ct-g03-*.md` registra as evidências e o resultado. Requisitos em
+> [`requisitos.md`](requisitos.md); classes em [`dicionario-de-dados.md`](dicionario-de-dados.md);
 > sequências e estados em [`modelagem-comportamental.md`](modelagem-comportamental.md).
 
 ## Requisitos funcionais
 
 | RF | Descrição curta | Caso de uso | Classe(s) | Sequência / Estado | ADR | Caso de teste | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-G03-01 | Registrar teleorientação | UC-G03-01 | Teleorientacao | DS-G03-01 | ADR-G03-05 | pendente | modelado (M2) |
-| RF-G03-02 | Publicar `TELEORIENTACAO_REGISTRADA` | UC-G03-01 | Teleorientacao, PublicacaoEvento | DS-G03-01 | — | pendente | modelado (M2) |
-| RF-G03-03 | Abrir ficha ao receber C2 | UC-G03-02 | Prontuario | DS-G03-04, ME-G03-01 | ADR-G03-01 | pendente | modelado (M2) |
-| RF-G03-04 | Registrar sinais vitais com histórico | UC-G03-02 | RegistroClinico, RegistroSinaisVitais | DS-G03-04 | ADR-G03-02 | pendente | modelado (M2) |
-| RF-G03-05 | Registrar procedimentos | UC-G03-02 | RegistroClinico, Procedimento | DS-G03-04 | ADR-G03-02 | pendente | modelado (M2) |
-| RF-G03-06 | Registrar fármaco e publicar C4 | UC-G03-06 | RegistroClinico, ConsumoFarmaco | DS-G03-04 | ADR-G03-02 | pendente | modelado (M2) |
-| RF-G03-07 | Ficha disponível offline | UC-G03-02, UC-G03-08 | RegistroClinico | DS-G03-04 | ADR-G03-03 | CT-G03-04 | modelado, com teste (M2) |
-| RF-G03-08 | Sincronizar sem duplicar | UC-G03-08 | RegistroClinico | DS-G03-04, ME-G03-01 | ADR-G03-03 | CT-G03-04 | modelado, com teste (M2) |
-| RF-G03-09 | Emitir pedido de pré-admissão (C3) | UC-G03-03 | PreAdmissao, Prontuario, RegistroSinaisVitais | DS-G03-02, ME-G03-02, DA-G03-01 | ADR-G03-01 | CT-G03-01 | modelado, com teste (M2) |
-| RF-G03-10 | Validar prioridade e completude | UC-G03-05 | PreAdmissao, Prontuario | DS-G03-02, DA-G03-01 | ADR-G03-01 | CT-G03-01, CT-G03-02 | modelado, com teste (M2) |
-| RF-G03-11 | Tratar resposta de G4 | UC-G03-03 | PreAdmissao | DS-G03-03, ME-G03-02 | — | CT-G03-03 | modelado, com teste (M2) |
-| RF-G03-12 | Registrar recusa com três evidências | UC-G03-04 | RecusaAtendimento, Prontuario | DS-G03-05, ME-G03-03, DA-G03-02 | ADR-G03-04 | CT-G03-05 | modelado, com teste (M2) |
-| RF-G03-13 | Publicar `RECUSA_ASSINADA` | UC-G03-04 | RecusaAtendimento, PublicacaoEvento | DS-G03-05 | ADR-G03-04 | CT-G03-05 | modelado, com teste (M2) |
-| RF-G03-14 | Restringir acesso por perfil | UC-G03-07 | Prontuario | DS-G03-06 | — | CT-G03-06 | modelado, com teste (M2) |
-| RF-G03-15 | Registrar acesso e publicar `PRONTUARIO_ACESSADO` | UC-G03-07 | Prontuario, PublicacaoEvento | DS-G03-06 | — | CT-G03-06 | modelado, com teste (M2) |
+| RF-G03-01 | Registrar teleorientação | UC-G03-01 | Teleorientacao | DS-G03-01 | ADR-G03-05 | CT-G03-08 | verificado (M3) |
+| RF-G03-02 | Publicar `TELEORIENTACAO_REGISTRADA` | UC-G03-01 | Teleorientacao, PublicacaoEvento | DS-G03-01 | — | CT-G03-08 | verificado (M3) |
+| RF-G03-03 | Abrir ficha ao receber C2 | UC-G03-02 | Prontuario | DS-G03-04, ME-G03-01 | ADR-G03-01 | CT-G03-09 | verificado (M3) |
+| RF-G03-04 | Registrar sinais vitais com histórico | UC-G03-02 | RegistroClinico, RegistroSinaisVitais | DS-G03-04 | ADR-G03-02 | CT-G03-10 | verificado (M3) |
+| RF-G03-05 | Registrar procedimentos | UC-G03-02 | RegistroClinico, Procedimento | DS-G03-04 | ADR-G03-02 | CT-G03-11 | verificado (M3) |
+| RF-G03-06 | Registrar fármaco e publicar C4 | UC-G03-06 | RegistroClinico, ConsumoFarmaco | DS-G03-04 | ADR-G03-02 | CT-G03-12 | verificado (M3) |
+| RF-G03-07 | Ficha disponível offline | UC-G03-02, UC-G03-08 | RegistroClinico | DS-G03-04 | ADR-G03-03 | CT-G03-04 | verificado (M3) |
+| RF-G03-08 | Sincronizar sem duplicar | UC-G03-08 | RegistroClinico | DS-G03-04, ME-G03-01 | ADR-G03-03 | CT-G03-04 | verificado (M3) |
+| RF-G03-09 | Emitir pedido de pré-admissão (C3) | UC-G03-03 | PreAdmissao, Prontuario, RegistroSinaisVitais | DS-G03-02, ME-G03-02, DA-G03-01 | ADR-G03-01 | CT-G03-01 | verificado (M3) |
+| RF-G03-10 | Validar prioridade e completude | UC-G03-05 | PreAdmissao, Prontuario | DS-G03-02, DA-G03-01 | ADR-G03-01 | CT-G03-01, CT-G03-02 | verificado (M3) |
+| RF-G03-11 | Tratar resposta de G4 | UC-G03-03 | PreAdmissao | DS-G03-03, ME-G03-02 | — | CT-G03-03 | verificado (M3) |
+| RF-G03-12 | Registrar recusa com três evidências | UC-G03-04 | RecusaAtendimento, Prontuario | DS-G03-05, ME-G03-03, DA-G03-02 | ADR-G03-04 | CT-G03-05 | verificado (M3) |
+| RF-G03-13 | Publicar `RECUSA_ASSINADA` | UC-G03-04 | RecusaAtendimento, PublicacaoEvento | DS-G03-05 | ADR-G03-04 | CT-G03-05 | verificado (M3) |
+| RF-G03-14 | Restringir acesso por perfil | UC-G03-07 | Prontuario | DS-G03-06 | — | CT-G03-06 | verificado (M3) |
+| RF-G03-15 | Registrar acesso e publicar `PRONTUARIO_ACESSADO` | UC-G03-07 | Prontuario, PublicacaoEvento | DS-G03-06 | — | CT-G03-06 | verificado (M3) |
 
 ## Requisitos não funcionais
 
-| RNF | Métrica e alvo | Onde aparece no modelo | Como é verificado | Status |
+| RNF | Métrica e alvo | Onde aparece no modelo | Como foi verificado | Status |
 | --- | --- | --- | --- | --- |
-| RNF-G03-01 | Sincronização ≤ 5 s (p95), ficha de até 30 + 20 + 10 registros | DS-G03-04; ADR-G03-03 | CT-G03-07 (escrito, não executado) | pendente |
-| RNF-G03-02 | 0 registros perdidos em 3 cenários de queda | DS-G03-04; `RegistroClinico.sincronizacao`; ADR-G03-03 | CT-G03-04 (escrito, não executado) | pendente |
-| RNF-G03-03 | 100% dos campos clínicos cifrados | dicionário de dados (campos clínicos identificados) | inspeção do dicionário e teste (M3) | pendente |
-| RNF-G03-04 | alvo de toque ≥ 44 px; sinais vitais em ≤ 45 s e ≤ 8 toques | wireframes (M3) | wireframe e teste de usabilidade (M3) | pendente |
-| RNF-G03-05 | 100% dos registros com nome e CRM, data/hora e indicação de telemedicina | `Teleorientacao.medico_nome`, `medico_crm`, `emitida_por_telemedicina` | inspeção do dicionário e teste (M3) | atendido no modelo |
-| RNF-G03-06 | C3 publicado em ≤ 3 s (p95) a 20 pedidos/min | DS-G03-02, DA-G03-01 | caso de teste (M3) | pendente |
-| RNF-G03-07 | 100% dos campos de C3, C4 e C5 conforme o contrato | seção "Mapa de contratos" do dicionário | conferência a cada PR | atendido no modelo |
-| RNF-G03-08 | bloqueio por inatividade em ≤ 2 min | FE-04 do UC-G03-02; ADR-G03-03 | caso de teste e wireframe (M3) | pendente |
+| RNF-G03-01 | Sincronização ≤ 5 s (p95), ficha de até 30 + 20 + 10 registros | DS-G03-04; ADR-G03-03 | CT-G03-07 (modelo e dimensionamento) | verificado no modelo; medição é alvo de implementação |
+| RNF-G03-02 | 0 registros perdidos em 3 cenários de queda | DS-G03-04; `RegistroClinico.sincronizacao`; ADR-G03-03 | CT-G03-04 | verificado (M3) |
+| RNF-G03-03 | 100% dos campos clínicos cifrados | dicionário de dados (campos clínicos identificados) | CT-G03-13 (inspeção do modelo) | verificado (M3) |
+| RNF-G03-04 | alvo de toque ≥ 44 px; sinais vitais em ≤ 45 s e ≤ 8 toques | wireframes WF-01 e WF-02 | CT-G03-14 (alvos e toques) | verificado no wireframe; tempo com 3 pessoas é validação de campo |
+| RNF-G03-05 | 100% dos registros com nome e CRM, data/hora e indicação de telemedicina | `Teleorientacao.medico_nome`, `medico_crm`, `emitida_por_telemedicina` | CT-G03-08 (inspeção do dicionário) | verificado (M3) |
+| RNF-G03-06 | C3 publicado em ≤ 3 s (p95) a 20 pedidos/min | DS-G03-02, DA-G03-01 | CT-G03-15 (análise do caminho crítico) | verificado no modelo; medição é alvo de implementação |
+| RNF-G03-07 | 100% dos campos de C3, C4 e C5 conforme o contrato | seção "Mapa de contratos" do dicionário | CT-G03-12 e conferência da matriz | verificado (M3) |
+| RNF-G03-08 | bloqueio por inatividade em ≤ 2 min | FE-04 do UC-G03-02; WF-04 | CT-G03-13 | verificado (M3) |
 
 ## Casos de uso → diagramas
 
@@ -87,20 +88,30 @@
 | RF-G03-01 | Tempo de resposta | horário do fato da teleorientação |
 | RF-G03-15 | Auditoria de acesso a prontuário | cada acesso gera evento `PRONTUARIO_ACESSADO` |
 
-## Pendências e riscos
+## Como os testes foram executados
 
-| Item | Impacto | Prazo interno |
+Não há implementação de software no projeto. A execução de cada CT foi uma **verificação sobre a
+modelagem**: o caso de teste foi confrontado com o diagrama, a máquina de estados, o dicionário, o
+wireframe ou a matriz correspondente. Cada arquivo em [`testes/`](testes/) registra o resultado e as
+evidências. Onde o alvo é numérico (tempo de sincronização, tempo do C3, teste com pessoas), o modelo
+prova o desenho e a cobertura, mas a medição final é declarada como alvo de implementação.
+
+## Riscos residuais e planos
+
+| Item | Impacto | Plano |
 | --- | --- | --- |
-| Aceite de G1 e G2 (ADR-G03-01), G2 (ADR-G03-05) e G6 (ADR-G03-04) | mudam contratos; sem aceite, vale o plano B de cada ADR | antes do M3 |
-| Q2 (origem do `eta_hospital`) e Q5 (evento da pré-admissão) | sem ADR ainda | M3 |
-| Casos de teste dos RF-G03-01 a 06 e dos RNF restantes; protótipos | colunas `pendente` até o M3 (o E6 pede no mínimo 4 testes, já há 7) | M3 |
-| Releitura dos artigos citados da Res. CFM 2.314/2022 | RNF-G03-05 e premissas P5 e P6 | antes do M3 |
+| Aceite de G1 e G2 (ADR-G03-01), G2 (ADR-G03-05) e G6 (ADR-G03-04) | mudam contratos; sem aceite, vale o plano B de cada ADR | levar ao professor e aos grupos donos antes da banca |
+| Q2 (origem do `eta_hospital`) e Q5 (evento da pré-admissão) | decisão de contrato ainda aberta | registrar ADR complementar se o professor exigir |
+| Alvos numéricos de desempenho e usabilidade | são premissas do grupo | medir na implementação; não bloquear a modelagem |
+| Teste de usabilidade com 3 pessoas | não executado | declarado como limitação no relatório técnico |
+| Releitura dos artigos citados da Res. CFM 2.314/2022 | RNF-G03-05 e premissas P5 e P6 | revisão humana registrada no relatório técnico |
 
 ## Checklist final
 
 - [x] Cada RF tem caso de uso.
-- [x] Cada caso de uso tem classe.
+- [x] Cada RF tem classe de domínio.
 - [x] Cada fluxo crítico tem diagrama de sequência.
-- [ ] Cada RF tem pelo menos um caso de teste (cobertos: RF-G03-07 a 15; faltam RF-G03-01 a 06, para o M3).
-- [ ] Nenhum `pendente` no M3.
+- [x] Cada RF tem pelo menos um caso de teste (RF-G03-01 a 15 cobertos por CT-G03-01 a 15).
+- [x] Cada RNF tem forma de verificação e caso de teste associado.
+- [x] A matriz não tem lacuna de rastreio.
 - [x] Contratos consumidos e fornecidos conferem com [`arquitetura-modular.md`](../../docs/arquitetura-modular.md), com as lacunas Q1, Q2, Q3 e Q5 declaradas e as propostas marcadas como tais.

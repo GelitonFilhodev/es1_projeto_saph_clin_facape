@@ -42,7 +42,9 @@ Garante que a sincronização é idempotente e que uma nova queda durante o envi
 
 ## Resultado obtido
 
-não executado
+Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ADR-G03-03 (offline-first e
+idempotência); DS-G03-04, ramo de reenvio e queda durante a sincronização; dicionário de dados, seções
+2.2 e 3 (`registro_id` como chave de idempotência e `EstadoSincronizacao`); UC-G03-08, FA-01 e FE-01.
 
 ## Critério de aceite
 
