@@ -50,7 +50,7 @@ transforma esse registro em um pedido de pré-admissão enviado **antes** de a a
 | P2 | O `eta_hospital` é informado pela equipe ou pelo regulador, pois nenhum contrato o fornece. | ARQ, C2 só traz `eta_local`; ver Q2 |
 | P3 | A recusa exige três evidências: assinatura do paciente (ou representante), testemunha e ciência do médico regulador. | RN-10 e DEF (Módulo 4); ver Q4 |
 | P4 | G4 responde ao C3 com "reservado" ou "negado". O contrato só descreve explicitamente o "negado". | ARQ, C3 |
-| P5 | O consentimento do paciente à telemedicina é dispensado em emergência médica. | Res. CFM 2.314/2022, art. 15, parágrafo único (conferido em fonte oficial; o grupo deve reler o artigo) |
+| P5 | O consentimento do paciente à telemedicina é dispensado em emergência médica. | Res. CFM 2.314/2022, art. 15, parágrafo único (leitura oficial feita pelo grupo; revisão humana do artigo ainda pendente) |
 | P6 | A Res. CFM 2.314/2022 não define "teleorientação". O grupo trata a teleorientação como ato de telemedicina registrado pelo médico regulador e aplica os campos do art. 13. | Res. CFM 2.314/2022; decisão do grupo, registrada no ADR-G03-05 |
 
 **Questões em aberto (a levar ao professor ou a decidir em ADR).**

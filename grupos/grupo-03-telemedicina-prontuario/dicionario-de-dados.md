@@ -232,3 +232,30 @@ não uma trilha de auditoria: guarda só o necessário para reentregar sem dupli
 | C3 `pedido_pre_admissao` | G3 → G4 | `PreAdmissao`, `Prontuario`, `RegistroSinaisVitais` | `prontuario_id`, `chamado_id`, `prioridade`, `necessidade`, `sinais_vitais`, `eta_hospital` |
 | C4 `consumo_farmaco` | G3 → G5 | `ConsumoFarmaco` | `item_id`, `lote`, `quantidade`, `via`, `horario`, `responsavel_id`, `prontuario_id` |
 | C5 `evento_sensivel` | G3 → G6 | `PublicacaoEvento` | `evento_id`, `tipo`, `ator_id`/`papel`, `entidade`/`entidade_id`, `ocorrido_em`, `resultado`, `justificativa` |
+
+## 6. Classificação de dados clínicos e sensíveis (RNF-G03-03)
+
+Esta seção classifica os campos por sensibilidade. É a marcação usada como evidência pelo RNF-G03-03 e pelo
+CT-G03-13. Regra de tratamento: **qualquer campo `DADO_CLINICO` ou `DADO_PESSOAL` é cifrado em repouso e em
+trânsito**; **nenhum** deles é copiado para o contrato C5 `evento_sensivel` (que carrega só identificadores).
+
+| Classe | Campo | Classificação |
+| --- | --- | --- |
+| `RegistroSinaisVitais` | `frequencia_cardiaca_bpm`, `pressao_sistolica_mmhg`, `pressao_diastolica_mmhg`, `frequencia_respiratoria_irpm`, `saturacao_o2_pct`, `temperatura_c`, `glicemia_mgdl`, `escala_glasgow` | `DADO_CLINICO` |
+| `Procedimento` | `tipo`, `descricao` | `DADO_CLINICO` |
+| `ConsumoFarmaco` | `item_id`, `lote`, `quantidade`, `via` | `DADO_CLINICO` (revela o tratamento) |
+| `Teleorientacao` | `conteudo` | `DADO_CLINICO` |
+| `Teleorientacao` | `destinatario_nome`, `destinatario_vinculo`, `medico_nome`, `medico_crm` | `DADO_PESSOAL` |
+| `PreAdmissao` | `necessidade`, `prioridade`, `eta_hospital`, `motivo_negativa` | `DADO_CLINICO` (contexto assistencial) |
+| `RecusaAtendimento` | `riscos_informados`, `motivo`, `motivo_sem_assinatura`, `motivo_revogacao` | `DADO_CLINICO` |
+| `RecusaAtendimento` | `testemunha_nome`, `testemunha_vinculo`, `representante_vinculo` | `DADO_PESSOAL` |
+| `Prontuario` | `prioridade_herdada`, `estado` | `DADO_CLINICO` (derivado do atendimento) |
+| `RegistroClinico` (base) | `ocorrido_em`, `registrado_em`, `responsavel_id` | `METADADO` / `DADO_PESSOAL` (`responsavel_id` identifica o profissional) |
+| `PublicacaoEvento` | `entidade_id` | `IDENTIFICADOR` — sem conteúdo clínico (minimização LGPD) |
+
+**Invariantes de segurança.**
+1. Campos `DADO_CLINICO` e `DADO_PESSOAL` nunca trafegam em texto claro: cifra em repouso e em trânsito
+   (RNF-G03-03).
+2. O payload do C5 não inclui `conteudo`, sinais vitais, motivos nem nomes; só `entidade_id`.
+3. A tela bloqueada por inatividade não mantém nenhum campo `DADO_CLINICO` visível (RNF-G03-08).
+4. O acesso a qualquer campo das linhas acima é restrito por perfil e gera `PRONTUARIO_ACESSADO` (RF-G03-14, RF-G03-15).

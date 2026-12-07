@@ -59,7 +59,7 @@
 ### FE-01 — Leito negado por G4
 
 - **Condição:** G4 devolve `negado` com motivo (falha de contrato do C3).
-- **Passos:** 1. O sistema grava a `PreAdmissao` como "negada" e exibe o motivo. 2. O sistema avisa o regulador. 3. O regulador decide o desvio: nova teleorientação (UC-G03-01) ou novo pedido, conforme o que o contrato permitir (ver Q4).
+- **Passos:** 1. O sistema grava a `PreAdmissao` como "negada" e exibe o motivo. 2. O sistema avisa o regulador. 3. O regulador decide o desvio: nova teleorientação (UC-G03-01) ou novo pedido, conforme o que o contrato permitir (ver P4).
 - **Estado final:** `PreAdmissao` "negada" com motivo preservado; ficha intacta.
 
 ### FE-02 — Validação falha
@@ -76,7 +76,7 @@
 
 ### FE-04 — G4 não responde no prazo
 
-- **Condição:** nenhuma resposta de G4 dentro do prazo-limite (premissa do grupo: 60 s, a definir por ADR).
+- **Condição:** nenhuma resposta de G4 dentro do prazo-limite (premissa do grupo: 60 s; não há ADR específico para esse prazo).
 - **Passos:** 1. O sistema marca a `PreAdmissao` como "sem resposta". 2. O sistema alerta o regulador e oferece reenvio manual.
 - **Estado final:** `PreAdmissao` "sem resposta"; o atendimento não é bloqueado.
 

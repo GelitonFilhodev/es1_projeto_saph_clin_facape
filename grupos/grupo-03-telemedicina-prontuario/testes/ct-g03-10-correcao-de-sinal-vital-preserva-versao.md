@@ -47,8 +47,8 @@ autor e motivo da correção.
 ## Resultado obtido
 
 Passou — verificação sobre a modelagem em 2026-12-06. Evidências: ADR-G03-02; dicionário de dados,
-seções 2.2 e 2.3 (`versao`, `substitui_id`, `motivo_correcao` e cadeia linear); UC-G03-02, FA-04;
-DS-G03-04, ramo de correção versionada.
+seções 2.2 e 2.3 (`versao`, `substitui_id`, `motivo_correcao`, cadeia linear e último registro
+vigente alimentando o C3); UC-G03-02, FA-04.
 
 ## Critério de aceite
 

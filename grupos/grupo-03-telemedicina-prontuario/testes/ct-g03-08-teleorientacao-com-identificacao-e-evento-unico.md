@@ -49,7 +49,7 @@ profissional exigida pela norma, e que cada gravação gera exatamente um evento
 
 Passou — verificação sobre a modelagem em 2026-12-06. Evidências: dicionário de dados, seções 2.6 e 2.9
 (campos de identificação e `evento_id` imutável); DS-G03-01, com o ramo FE-03 de G6 indisponível;
-UC-G03-01, fluxo principal e FE-03; ADR-G03-05.
+UC-G03-01, fluxo principal e FE-03; RNF-G03-05 (identificação em 100% das teleorientações).
 
 ## Critério de aceite
 

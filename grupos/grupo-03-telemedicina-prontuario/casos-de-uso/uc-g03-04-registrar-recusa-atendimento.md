@@ -49,7 +49,7 @@
 
 - **Condição:** o paciente mantém a recusa de atendimento, mas não quer assinar.
 - **Passos:** 1. A equipe registra que o paciente não assinou, com o motivo. 2. A testemunha assina e o regulador toma ciência. 3. O sistema grava a recusa como **"não assinada"**, estado distinto de "assinada".
-- **Estado final:** a RN-10 exige assinatura; esse estado não a satisfaz e não publica `RECUSA_ASSINADA`. O tratamento é proposta do grupo, a decidir em ADR (ver Q2).
+- **Estado final:** a RN-10 exige assinatura; esse estado não a satisfaz e não publica `RECUSA_ASSINADA`. O tratamento é proposta do grupo, detalhada no ADR-G03-04 (ver Q4).
 
 ### FA-03 — Paciente muda de ideia
 

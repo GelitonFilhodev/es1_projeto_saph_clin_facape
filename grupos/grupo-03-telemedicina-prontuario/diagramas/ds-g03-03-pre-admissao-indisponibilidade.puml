@@ -31,7 +31,7 @@ alt G4 responde negado, com motivo (FE-01)
   Pa -> Pr : voltar a EM_PREENCHIMENTO
   Pa --> Reg : alerta com o motivo
   opt regulador decide o desvio
-    Reg -> Reg : nova teleorientação (UC-G03-01)\nou novo pedido (ADR-G03-05, Q3)
+    Reg -> Reg : nova teleorientação (UC-G03-01)\nou novo pedido (UC-G03-03, FA-01)
   end
 else G4 não responde no prazo (FE-04, prazo premissa: 60 s)
   Pa -> Pa : estado = SEM_RESPOSTA

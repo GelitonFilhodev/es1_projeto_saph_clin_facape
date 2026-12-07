@@ -6,8 +6,8 @@
 | --- | --- |
 | **ID** | UC-G03-08 |
 | **Módulo** | G03 — Telemedicina e Prontuário Pré-Hospitalar |
-| **Ator primário** | EquipeIntervencao (beneficiária; o disparo é automático) |
-| **Atores secundários** | Sistema de Estoque (G05), Sistema de Auditoria (G6) |
+| **Ator primário** | Sistema (disparo automático na reconexão) |
+| **Atores secundários** | EquipeIntervencao (beneficiária; informada ao final), Sistema de Estoque (G05), Sistema de Auditoria (G6) |
 | **Objetivo** | Enviar à central os registros feitos sem conexão, sem perda e sem duplicidade |
 | **Requisitos rastreados** | RF-G03-07, RF-G03-08, RNF-G03-01, RNF-G03-02 |
 | **Prioridade** | essencial |
