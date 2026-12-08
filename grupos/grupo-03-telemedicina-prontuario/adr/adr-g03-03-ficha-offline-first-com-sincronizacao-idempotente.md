@@ -18,8 +18,9 @@ por viatura, em área com cobertura instável.
 ## Decisão
 
 O tablet grava cada registro primeiro no armazenamento local, com `sincronizacao = PENDENTE`, e só depois
-envia à central. O envio ocorre em ordem de `ocorrido_em`, cada registro com um `registro_id` ou `evento_id`
-que torna o reenvio idempotente. Só após a confirmação da central o estado passa a `SINCRONIZADO`. A
+envia à central. O envio ocorre em ordem de `ocorrido_em`, cada registro clínico com seu `registro_id`,
+que torna o reenvio idempotente. O `evento_id` é usado na publicação de C4/C5, não como chave do registro
+clínico. Só após a confirmação da central o estado passa a `SINCRONIZADO`. A
 interface nunca mostra um registro como salvo antes da gravação local.
 
 ## Alternativas consideradas

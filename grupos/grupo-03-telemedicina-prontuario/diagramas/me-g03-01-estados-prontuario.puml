@@ -1,4 +1,5 @@
 @startuml me-g03-01-estados-prontuario
+!pragma layout smetana
 title ME-G03-01 – Ciclo de vida do Prontuario (ficha pré-hospitalar) · ciclo central do módulo
 skinparam shadowing false
 skinparam defaultFontName DejaVu Sans
@@ -24,6 +25,9 @@ EMP --> REC : recusa ASSINADA\n(RF-G03-12)
 AGL --> LC : G4 reservou o leito\n(RF-G03-11)
 AGL --> EMP : pré-admissão NEGADA\nou SEM_RESPOSTA\n(RF-G03-11)
 AGL --> AGL : necessidade atualizada,\nnovo pedido (FA-01 do UC-G03-03)
+AGL --> ENC : despacho encerrado\ne nenhum registro PENDENTE
+
+ABERTO --> ENC : despacho encerrado\nantes do primeiro registro\ne nenhum registro PENDENTE
 
 LC --> AGL : deterioração clínica,\nnovo pedido
 LC --> ENC : despacho encerrado\ne nenhum registro PENDENTE

@@ -77,4 +77,4 @@ C2 com `prioridade` (G1/G2), contrato `sem_viatura_disponivel` (G2) e `registrar
 - [x] `matriz-rastreabilidade.md` atualizada
 - [x] README do grupo com a tabela de estado da entrega atualizada
 - [X] Commits no padrão `[G03] tipo: descrição`
-- [ ] Cada integrante tem commits no PR
+- [x] Cada integrante tem commits no PR — Luccas `b4077f8`, Tulio `64b0e53`, Geliton `39b5ebf`, `036acfe` e `341e143`

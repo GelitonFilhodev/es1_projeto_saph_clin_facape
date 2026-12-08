@@ -12,6 +12,8 @@
 | **Requisitos rastreados** | RF-G03-09, RF-G03-10 |
 | **Prioridade** | essencial |
 
+> **Premissa de contrato.** O fluxo principal assume o ADR-G03-01 **aceito**, com `prioridade` no C2. Enquanto o ADR estiver apenas proposto, vale o **FA-02** (consulta a G1 por `chamado_id`).
+
 ## Pré-condições
 
 - UC-G03-03 em execução, com `chamado_id` e ficha disponíveis.

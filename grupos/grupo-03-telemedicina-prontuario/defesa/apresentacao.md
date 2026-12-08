@@ -104,7 +104,7 @@ Três `<<extend>>` a partir de UC-G03-02: recusa, fármaco e sincronização.
 
 **6 sequências** — 4 tratam exceção ou indisponibilidade.
 **3 máquinas de estado** — ficha, pré-admissão, recusa.
-**2 atividades** — decisões da pré-admissão e da recusa.
+**3 atividades** — decisões da pré-admissão, da recusa e do desvio sem viatura.
 
 Guardas que importam:
 - encerrar a ficha **só sem registro pendente**
@@ -136,11 +136,11 @@ Cada RF percorre:
 Exemplo — RF-G03-10:
 `UC-G03-05` → `PreAdmissao`/`Prontuario` → `DS-G03-02`/`DA-G03-01` → `ADR-G03-01` → `CT-G03-01`, `CT-G03-02`
 
-A matriz cobre **15 RF** e **8 RNF**, sem lacuna.
+A matriz cobre **15 RF** e **8 RNF** com rastreio completo até casos de teste; as lacunas de modelagem estão declaradas.
 
 ---
 
-## Testes (15)
+## Testes (16)
 
 Execução = **verificação sobre a modelagem**, com evidência registrada em cada CT.
 
@@ -149,6 +149,7 @@ Testes de fronteira em destaque:
 - **CT-G03-07** — ficha no tamanho máximo
 - **CT-G03-02** — pré-admissão bloqueada por dado faltante
 - **CT-G03-13** — bloqueio por inatividade sem expor dado
+- **CT-G03-16** — teleorientação sem viatura sem criar chamado
 
 Onde o alvo é numérico, a medição é **alvo de implementação**.
 

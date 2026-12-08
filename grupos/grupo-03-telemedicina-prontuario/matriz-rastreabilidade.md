@@ -1,7 +1,7 @@
 # Matriz de Rastreabilidade — G03
 
 > Versão M3. Os 15 requisitos funcionais e os 8 não funcionais têm caso de uso, classe, diagrama e caso
-> de teste. Os 15 casos de teste foram executados como verificação sobre a modelagem (não há código):
+> de teste. Os 16 casos de teste foram executados como verificação sobre a modelagem (não há código):
 > cada `testes/ct-g03-*.md` registra as evidências e o resultado. Requisitos em
 > [`requisitos.md`](requisitos.md); classes em [`dicionario-de-dados.md`](dicionario-de-dados.md);
 > sequências e estados em [`modelagem-comportamental.md`](modelagem-comportamental.md).
@@ -10,8 +10,8 @@
 
 | RF | Descrição curta | Caso de uso | Classe(s) | Sequência / Estado | ADR | Caso de teste | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| RF-G03-01 | Registrar teleorientação | UC-G03-01 | Teleorientacao | DS-G03-01 | ADR-G03-05 | CT-G03-08 | verificado (M3) |
-| RF-G03-02 | Publicar `TELEORIENTACAO_REGISTRADA` | UC-G03-01 | Teleorientacao, PublicacaoEvento | DS-G03-01 | — | CT-G03-08 | verificado (M3) |
+| RF-G03-01 | Registrar teleorientação | UC-G03-01 | Teleorientacao | DS-G03-01, DA-G03-03 | ADR-G03-05 | CT-G03-08, CT-G03-16 | verificado (M3) |
+| RF-G03-02 | Publicar `TELEORIENTACAO_REGISTRADA` | UC-G03-01 | Teleorientacao, PublicacaoEvento | DS-G03-01, DA-G03-03 | — | CT-G03-08, CT-G03-16 | verificado (M3) |
 | RF-G03-03 | Abrir ficha ao receber C2 | UC-G03-02 | Prontuario | DS-G03-04, ME-G03-01 | ADR-G03-01 | CT-G03-09 | verificado (M3) |
 | RF-G03-04 | Registrar sinais vitais com histórico | UC-G03-02 | RegistroClinico, RegistroSinaisVitais | DS-G03-04 | ADR-G03-02 | CT-G03-10 | verificado (M3) |
 | RF-G03-05 | Registrar procedimentos | UC-G03-02 | RegistroClinico, Procedimento | DS-G03-04 | ADR-G03-02 | CT-G03-11 | verificado (M3) |
@@ -34,7 +34,7 @@
 | RNF-G03-02 | 0 registros perdidos em 3 cenários de queda | DS-G03-04; `RegistroClinico.sincronizacao`; ADR-G03-03 | CT-G03-04 | verificado (M3) |
 | RNF-G03-03 | 100% dos campos clínicos cifrados | dicionário de dados (campos clínicos identificados) | CT-G03-13 (inspeção do modelo) | verificado (M3) |
 | RNF-G03-04 | alvo de toque ≥ 44 px; sinais vitais em ≤ 45 s e ≤ 8 toques | wireframes WF-01 e WF-02 | CT-G03-14 (alvos e toques) | verificado no wireframe; tempo com 3 pessoas é validação de campo |
-| RNF-G03-05 | 100% dos registros com nome e CRM, data/hora e indicação de telemedicina | `Teleorientacao.medico_nome`, `medico_crm`, `emitida_por_telemedicina` | CT-G03-08 (inspeção do dicionário) | verificado (M3) |
+| RNF-G03-05 | 100% dos registros de telemedicina com nome e CRM, data/hora e indicação de telemedicina (handoffs C3/C4 fora do alvo) | `Teleorientacao.medico_nome`, `medico_crm`, `emitida_por_telemedicina` | CT-G03-08 (inspeção do dicionário) | verificado (M3) |
 | RNF-G03-06 | C3 publicado em ≤ 3 s (p95) a 20 pedidos/min | DS-G03-02, DA-G03-01 | CT-G03-15 (análise do caminho crítico) | verificado no modelo; medição é alvo de implementação |
 | RNF-G03-07 | 100% dos campos de C3, C4 e C5 conforme o contrato | seção "Mapa de contratos" do dicionário | CT-G03-12 e conferência da matriz | verificado (M3) |
 | RNF-G03-08 | bloqueio por inatividade em ≤ 2 min | FE-04 do UC-G03-02; WF-04 | CT-G03-13 | verificado (M3) |
@@ -43,7 +43,7 @@
 
 | UC | Sequência | Estado | Atividade |
 | --- | --- | --- | --- |
-| UC-G03-01 | DS-G03-01 | — | — |
+| UC-G03-01 | DS-G03-01 | — | DA-G03-03 |
 | UC-G03-02 | DS-G03-04 | ME-G03-01 | — |
 | UC-G03-03 | DS-G03-02, DS-G03-03 | ME-G03-01, ME-G03-02 | DA-G03-01 |
 | UC-G03-04 | DS-G03-05 | ME-G03-03 | DA-G03-02 |
@@ -104,6 +104,8 @@ prova o desenho e a cobertura, mas a medição final é declarada como alvo de i
 | Q2 (origem do `eta_hospital`) e Q5 (evento da pré-admissão) | decisão de contrato ainda aberta | registrar ADR complementar se o professor exigir |
 | Alvos numéricos de desempenho e usabilidade | são premissas do grupo | medir na implementação; não bloquear a modelagem |
 | Teste de usabilidade com 3 pessoas | não executado | declarado como limitação no relatório técnico |
+| RNF-G03-05 x conteúdo do C3 | o RNF fala de documentos de telemedicina; o C3 é handoff e não carrega nome/CRM | alvo restrito a teleorientações e documentos emitidos por telemedicina; C3 fora do escopo do RNF |
+| Enum de `tipo` do C5 | `arquitetura-modular.md` usa categorias (`REGULACAO`, `DESPACHO`, ...); o G3 usa nomes de evento | alinhar com o dono do G6 antes do M4; o G3 não muda o contrato unilateralmente |
 | Releitura dos artigos citados da Res. CFM 2.314/2022 | RNF-G03-05 e premissas P5 e P6 | revisão humana registrada no relatório técnico |
 
 ## Checklist final
@@ -111,7 +113,8 @@ prova o desenho e a cobertura, mas a medição final é declarada como alvo de i
 - [x] Cada RF tem caso de uso.
 - [x] Cada RF tem classe de domínio.
 - [x] Cada fluxo crítico tem diagrama de sequência.
-- [x] Cada RF tem pelo menos um caso de teste (RF-G03-01 a 15 cobertos por CT-G03-01 a 15).
+- [x] Cada RF tem pelo menos um caso de teste (RF-G03-01 a 15 cobertos por CT-G03-01 a CT-G03-15, com CT-G03-16 específico para o desvio sem viatura).
 - [x] Cada RNF tem forma de verificação e caso de teste associado.
-- [x] A matriz não tem lacuna de rastreio.
+- [x] A cobertura de rastreio é completa: cada RF e cada RNF tem caso de uso, classe/diagrama e caso de teste associados.
+- [x] As lacunas de modelagem são declaradas e não escondidas: transições de encerramento da ME-G03-01, artefatos do desvio sem viatura (ADR-G03-05), escopo do RNF-G03-05 e divergência do enum de C5. O detalhe está na seção "Riscos residuais e planos" desta matriz e na seção 5 do `README.md`.
 - [x] Contratos consumidos e fornecidos conferem com [`arquitetura-modular.md`](../../docs/arquitetura-modular.md), com as lacunas Q1, Q2, Q3 e Q5 declaradas e as propostas marcadas como tais.

@@ -11,7 +11,7 @@ exceção ou indisponibilidade de forma explícita (marcados em **negrito**).
 
 | ID | Diagrama | Caso de uso | Requisitos | O que mostra |
 | --- | --- | --- | --- | --- |
-| DS-G03-01 | [`ds-g03-01-registrar-teleorientacao`](diagramas/ds-g03-01-registrar-teleorientacao.puml) | UC-G03-01 | RF-G03-01, 02 | Registro da orientação e publicação do evento. **Exceções:** campo ausente (FE-01), chamado encerrado (FE-02) e **G6 indisponível (FE-03)**, com evento pendente e reentrega |
+| DS-G03-01 | [`ds-g03-01-registrar-teleorientacao`](diagramas/ds-g03-01-registrar-teleorientacao.puml) | UC-G03-01 | RF-G03-01, 02 | Registro da orientação e publicação do evento. **Exceções:** campo ausente (FE-01), chamado encerrado (FE-02) e **G6 indisponível (FE-03)**, com evento pendente e reentrega. **FA-02:** desvio sem viatura, com `despacho_id` opcional |
 | DS-G03-02 | [`ds-g03-02-solicitar-pre-admissao`](diagramas/ds-g03-02-solicitar-pre-admissao.puml) | UC-G03-03, 05, 07 | RF-G03-09, 10, 11, 15 | Fluxo crítico principal: validação (`<<include>>`), envio do C3, reserva em G4 e consulta pela recepção |
 | DS-G03-03 | [`ds-g03-03-pre-admissao-indisponibilidade`](diagramas/ds-g03-03-pre-admissao-indisponibilidade.puml) | UC-G03-03 | RF-G03-11 | **Indisponibilidade:** sem conexão (FE-03), leito negado (FE-01) e G4 sem resposta (FE-04), com reenvio pelo mesmo `evento_id` |
 | DS-G03-04 | [`ds-g03-04-ficha-offline-sincronizacao`](diagramas/ds-g03-04-ficha-offline-sincronizacao.puml) | UC-G03-02, 06, 08 | RF-G03-03 a 08 | Abertura da ficha por C2, registro offline, C4 de fármaco e sincronização idempotente. **Exceção:** falha de gravação local e **nova queda durante a sincronização** |
@@ -42,9 +42,13 @@ próprio têm máquina separada.
 | `AGUARDANDO_LEITO` | necessidade mudou | novo pedido enviado | `AGUARDANDO_LEITO` | RF-G03-09 |
 | `LEITO_CONFIRMADO` | deterioração clínica | novo pedido enviado | `AGUARDANDO_LEITO` | RF-G03-09 |
 | `RECUSADO` | recusa revogada | recusa em `REVOGADA` | `EM_PREENCHIMENTO` | RF-G03-12 |
-| `EM_PREENCHIMENTO`, `LEITO_CONFIRMADO` ou `RECUSADO` | despacho encerrado | nenhum registro `PENDENTE` | `ENCERRADO` | RF-G03-08 |
+| `ABERTO`, `EM_PREENCHIMENTO`, `AGUARDANDO_LEITO`, `LEITO_CONFIRMADO` ou `RECUSADO` | despacho encerrado | nenhum registro `PENDENTE` | `ENCERRADO` | RF-G03-08 |
 
 Proibido: enviar pré-admissão em `RECUSADO`; sair de `ENCERRADO`; editar `prioridade_herdada` em qualquer estado.
+
+O encerramento a partir de `ABERTO` cobre o despacho cancelado antes do primeiro registro clínico; a partir de
+`AGUARDANDO_LEITO`, cobre o despacho encerrado enquanto o leito ainda não foi confirmado. Em ambos os casos a
+guarda é a mesma: não pode existir registro com sincronização `PENDENTE`.
 
 ### 2.2 Transições da PreAdmissao (ME-G03-02)
 
@@ -72,14 +76,15 @@ Proibido: enviar pré-admissão em `RECUSADO`; sair de `ENCERRADO`; editar `prio
 | `RASCUNHO` | paciente não quer assinar | testemunha e ciência presentes | `NAO_ASSINADA` | RF-G03-12 |
 | `ASSINADA` ou `NAO_ASSINADA` | paciente aceita o atendimento | nenhuma | `REVOGADA` | RF-G03-12 |
 
-## 3. Diagramas de atividades (2)
+## 3. Diagramas de atividades (3)
 
-O módulo tem decisões de fluxo em dois pontos. Cada diagrama usa raias para separar quem decide.
+O módulo tem decisões de fluxo em três pontos. Cada diagrama usa raias para separar quem decide.
 
 | ID | Diagrama | Decisões modeladas |
 | --- | --- | --- |
 | DA-G03-01 | [`da-g03-01-solicitar-pre-admissao`](diagramas/da-g03-01-solicitar-pre-admissao.puml) | Sinais vitais existem? Prioridade vigente existe? Necessidade e ETA preenchidos? Há conexão? Resposta de G4: reservado, negado ou sem resposta |
 | DA-G03-02 | [`da-g03-02-registrar-recusa`](diagramas/da-g03-02-registrar-recusa.puml) | Consciência confirmada? Paciente é menor ou incapaz? Assinatura obtida? Três evidências presentes? Paciente muda de ideia? |
+| DA-G03-03 | [`da-g03-03-desvio-telemedicina-sem-viatura`](diagramas/da-g03-03-desvio-telemedicina-sem-viatura.puml) | Há viatura? Como o chamado entra sem C2? Destinatário e conteúdo preenchidos? Chegou despacho depois? (FA-02 do UC-G03-01, ADR-G03-05) |
 
 ## 4. Coerência entre os diagramas
 

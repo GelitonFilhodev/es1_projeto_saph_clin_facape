@@ -40,8 +40,8 @@ end
 == Reconexão e sincronização ==
 Tab -> Tab : ordenar pendentes por ocorrido_em\n(horário do fato, não do envio)
 loop para cada registro pendente
-  Tab -> Cen : enviar(registro, evento_id)
-  alt evento_id já recebido antes
+  Tab -> Cen : enviar(registro, registro_id)
+  alt registro_id já recebido antes
     Cen --> Tab : ok (idempotente, nenhuma cópia criada)
   else registro novo
     Cen -> Cen : gravar RegistroClinico

@@ -24,7 +24,7 @@
 
 ## Pós-condições
 
-- **Sucesso:** `PreAdmissao` criada e enviada; contrato C3 `pedido_pre_admissao` publicado para G4. Quando G4 reserva o leito, a pré-admissão fica "confirmada" e a ficha passa a ser consultável pela `EquipeReceptora`.
+- **Sucesso:** `PreAdmissao` criada e enviada; contrato C3 `pedido_pre_admissao` publicado para G4. Quando G4 reserva o leito, a pré-admissão passa de "enviada" para "confirmada". A ficha fica consultável pela `EquipeReceptora` **em ambos os estados**, porque o pedido já foi enviado.
 - **Falha:** `PreAdmissao` em "negada", "pendente de envio" ou "sem resposta", conforme o fluxo de exceção. A ficha é preservada e nenhuma prioridade é alterada.
 
 ## Fluxo principal
@@ -38,7 +38,7 @@
 7. O sistema cria a `PreAdmissao` em "enviada" e publica o C3 para G4, com `prontuario_id`, `chamado_id`, `prioridade`, `necessidade`, `sinais_vitais` e `eta_hospital`.
 8. G4 responde que o leito foi reservado.
 9. O sistema atualiza a `PreAdmissao` para "confirmada" e avisa o médico regulador e a equipe de intervenção.
-10. O sistema libera a ficha consolidada para consulta da `EquipeReceptora` (UC-G03-07), evitando que a recepção redigite os dados.
+10. O sistema libera a ficha consolidada para consulta da `EquipeReceptora` (UC-G03-07) assim que a pré-admissão está "enviada" ou "confirmada", evitando que a recepção redigite os dados.
 
 ## Fluxos alternativos
 

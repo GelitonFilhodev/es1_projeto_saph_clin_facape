@@ -2,7 +2,7 @@
 
 > Grupo responsável pelo subprocesso **Teleorientação, ficha pré-hospitalar digital e pré-admissão** do SAPH-Clin.
 > Módulo: M2 — Telemedicina Regulada e Prontuário Integrado
-> Entrega atual: **M3** (E1 a E7) — modelagem completa, 15 casos de teste verificados e 4 wireframes.
+> Entrega atual: **M3** (E1 a E7) — modelagem completa, 16 casos de teste verificados e 4 wireframes.
 > Defesa (M4): materiais em [`defesa/`](defesa/).
 
 ## Integrantes
@@ -81,10 +81,10 @@ transforma esse registro em um pedido de pré-admissão enviado **antes** de a a
 | E4 Dicionário de dados | [`dicionario-de-dados.md`](dicionario-de-dados.md) |
 | E5 Diagramas de sequência (6, com exceções e indisponibilidades) | [`diagramas/`](diagramas/) (`ds-g03-*.puml`, `.svg`, `.png`) |
 | E5 Máquinas de estado (3: ficha, pré-admissão, recusa) | [`diagramas/`](diagramas/) (`me-g03-*.puml`, `.svg`, `.png`) |
-| E5 Diagramas de atividades (2) | [`diagramas/`](diagramas/) (`da-g03-*.puml`, `.svg`, `.png`) |
+| E5 Diagramas de atividades (3) | [`diagramas/`](diagramas/) (`da-g03-*.puml`, `.svg`, `.png`) |
 | E5 Índice, tabelas de transição e coerência | [`modelagem-comportamental.md`](modelagem-comportamental.md) |
 | E6 ADRs (5: 3 propostos, 2 aceitos) | [`adr/`](adr/) |
-| E6 Casos de teste (15, executados como verificação sobre a modelagem) | [`testes/`](testes/) |
+| E6 Casos de teste (16, executados como verificação sobre a modelagem) | [`testes/`](testes/) |
 | E6 Matriz de rastreabilidade (RF/RNF → UC → classe → sequência → ADR → teste) | [`matriz-rastreabilidade.md`](matriz-rastreabilidade.md) |
 | E7 Protótipos de baixa fidelidade (4 wireframes com fonte editável e imagem) | [`prototipos/`](prototipos/) |
 | E7 Relatório técnico (decisões, dificuldades, limitações e o que faria diferente) | seção [Relatório técnico (E7)](#relatório-técnico-e7) deste arquivo |
@@ -121,6 +121,7 @@ limitação no relatório abaixo.
 - Tratar o consentimento de telemedicina como obrigatório em emergência (a norma o dispensa; ver P5).
 - Bloquear o registro clínico por regra de estoque (P-04).
 - Sobrescrever registros em vez de versionar (ADR-G03-02).
+- Enum de `tipo` do C5 divergente do contrato de G6; alinhamento pendente, sem mudança unilateral.
 
 ## Estado da entrega
 
@@ -131,7 +132,7 @@ limitação no relatório abaixo.
 | E3 Casos de uso | entregue v1.0 | — | — |
 | E4 Classes + dicionário | — | entregue v1.0 | — |
 | E5 Sequência + estados | — | entregue v1.0 | — |
-| E6 ADRs, matriz e testes | — | ADRs, matriz e 7 testes escritos | 15 testes verificados; matriz sem lacuna |
+| E6 ADRs, matriz e testes | — | ADRs, matriz e 7 testes escritos | 16 testes verificados; cobertura de rastreio RF/RNF → UC → CT completa, com as lacunas de modelagem declaradas na seção 5 |
 | E7 Protótipos + relatório | — | — | 4 wireframes e relatório técnico entregues |
 
 Atualize esta tabela a cada PR: é o primeiro lugar onde o professor olha.
@@ -160,7 +161,7 @@ grupo-03-telemedicina-prontuario/
 ├── diagramas/                 ← fonte (.puml) + export (.png/.svg): UC, classes, DS, ME, DA
 ├── prototipos/                ← 4 wireframes (.drawio + .svg + .png)
 ├── adr/                       ← ADR-G03-NN-*.md
-├── testes/                    ← CT-G03-NN-*.md (15, com resultado e evidências)
+├── testes/                    ← CT-G03-NN-*.md (16, com resultado e evidências)
 └── defesa/                    ← roteiro, apresentação, perguntas e checklist (M4)
 ```
 
@@ -170,7 +171,7 @@ grupo-03-telemedicina-prontuario/
 
 O M2 do SAPH-Clin é o elo entre o que o médico regulador orienta e o que a equipe faz na rua, antes da
 chegada ao hospital. A entrega cobre o ciclo completo em modelagem: requisitos, casos de uso, classes,
-sequências, estados, atividades, decisões de arquitetura (ADR), 15 casos de teste e 4 wireframes.
+sequências, estados, atividades, decisões de arquitetura (ADR), 16 casos de teste e 4 wireframes.
 Não há código de produção: a avaliação é sobre a qualidade da modelagem e da rastreabilidade.
 
 ### 2. Decisões que moldaram o resultado
@@ -185,7 +186,7 @@ Não há código de produção: a avaliação é sobre a qualidade da modelagem 
 
 ### 3. Como os testes foram executados
 
-O curso pede modelagem, não implementação. Por isso a execução dos 15 casos de teste foi uma
+O curso pede modelagem, não implementação. Por isso a execução dos 16 casos de teste foi uma
 **verificação sobre a modelagem**: cada CT foi confrontado com o diagrama, a máquina de estados, o
 dicionário, o wireframe ou a matriz correspondente, e o resultado foi registrado com as evidências.
 Onde o alvo é numérico (tempo de sincronização, tempo de publicação do C3, teste com pessoas), o
@@ -216,6 +217,10 @@ modelo prova o desenho e a cobertura; a medição final fica como alvo de implem
   ser levadas ao professor.
 - Os alvos marcados como premissa do grupo (45 s, 8 toques, 2 min de bloqueio, 20 pedidos/min) precisam
   de validação com dados reais antes de virar requisito contratual.
+- O RNF-G03-05 foi delimitado a teleorientações e documentos emitidos por telemedicina; os handoffs C3/C4
+  não são atos de telemedicina e não carregam nome/CRM do médico.
+- O enum de `tipo` do C5 ainda diverge do contrato descrito em `docs/arquitetura-modular.md`; o alinhamento
+  com o dono do G6 é pendência declarada e não foi feito unilateralmente.
 - A releitura dos artigos citados da Res. CFM 2.314/2022 é uma revisão humana pendente e está
   registrada como risco no README e na matriz.
 

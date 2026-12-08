@@ -13,8 +13,9 @@ Título do PR: `[G03] Entrega M3 — testes verificados, wireframes e relatório
 
 | Arquivo | Artefato (E1–E7) | Descrição |
 |---------|------------------|-----------|
-| `testes/ct-g03-08` a `ct-g03-15` | E6 | 8 casos de teste novos; cobrem RF-G03-01 a 06 e RNF-G03-03 a 08 |
+| `testes/ct-g03-08` a `ct-g03-16` | E6 | 9 casos de teste novos; cobrem RF-G03-01, 02, 03 a 06, RNF-G03-03 a 08 e o desvio sem viatura (ADR-G03-05) |
 | `testes/ct-g03-01` a `ct-g03-07` | E6 | 7 casos de teste do M2 com resultado e evidências registrados |
+| `diagramas/da-g03-03-desvio-telemedicina-sem-viatura` | E5 | Atividade do desvio sem viatura (FA-02 do UC-G03-01, ADR-G03-05), com fonte `.puml`, `.svg` e `.png` |
 | `matriz-rastreabilidade.md` | E6 | 15 RF e 8 RNF rastreados até caso de teste; contratos, indicadores de G6, riscos e checklist |
 | `prototipos/wf-g03-01` a `wf-g03-04` | E7 | 4 wireframes de baixa fidelidade, cada um com `.drawio`, `.svg` e `.png` |
 | `README.md` | E7 | Relatório técnico: decisões, dificuldades, limitações e o que faria diferente |
@@ -30,12 +31,20 @@ caso de teste foi confrontado com o diagrama de sequência, a máquina de estado
 wireframe ou a matriz, e o resultado foi registrado no próprio CT com a lista de evidências. Onde o alvo
 é numérico, o modelo prova o desenho e a medição fica declarada como alvo de implementação.
 
-**Matriz sem lacuna.** Cada um dos 15 RF aponta para caso de uso, classe, sequência/estado, ADR e caso
-de teste. Cada um dos 8 RNF tem métrica, onde aparece no modelo, forma de verificação e CT associado.
+**Cobertura de rastreio completa.** Cada um dos 15 RF aponta para caso de uso, classe, sequência/estado,
+ADR e caso de teste. Cada um dos 8 RNF tem métrica, onde aparece no modelo, forma de verificação e CT
+associado. As lacunas de modelagem (transições de encerramento da ME-G03-01, artefatos do ADR-G03-05,
+escopo do RNF-G03-05 e enum do C5) estão declaradas nas limitações, não omitidas.
 
 **Wireframes ligados a requisitos.** WF-01 cobre a ficha em campo, WF-02 a conferência do C3, WF-03 a
 recusa e WF-04 o bloqueio por inatividade. Os alvos de toque foram medidos (≥ 44 px) e o fluxo de sinais
 vitais cabe em 8 toques.
+
+**Lacunas de modelagem fechadas nesta revisão.** A ME-G03-01 passou a encerrar a ficha também a partir de
+`ABERTO` e `AGUARDANDO_LEITO`, sempre com a guarda "nenhum registro `PENDENTE`". O desvio sem viatura
+(ADR-G03-05) ganhou a atividade DA-G03-03, um ramo na DS-G03-01 e o CT-G03-16. O escopo do RNF-G03-05 foi
+delimitado a teleorientações e documentos emitidos por telemedicina, e o enum do C5 ficou registrado como
+ponto de alinhamento com G6, sem mudança unilateral.
 
 **Nome do UC-G03-02.** O caso de uso passou a se chamar "Registrar Ficha Pré-Hospitalar". A mudança
 alinha o nome ao ato modelado e elimina do repositório um termo que o validador do M3 trata como
@@ -76,7 +85,7 @@ marcador de texto não finalizado.
 - [x] `python3 scripts/check_entrega.py --grupo grupo-03-telemedicina-prontuario --marco M3` passou localmente
 - [x] Diagramas e wireframes têm fonte editável **e** exportação (`.png`/`.svg`)
 - [x] Nomes de arquivo em kebab-case, sem acento e sem espaço
-- [x] `matriz-rastreabilidade.md` atualizada e sem lacuna de rastreio
+- [x] `matriz-rastreabilidade.md` atualizada com cobertura de rastreio completa RF/RNF → UC → CT (lacunas de modelagem declaradas)
 - [x] README do grupo com estado da entrega e relatório técnico do M3
 - [x] Commits no padrão `[G03] tipo: descrição`
-- [ ] Cada integrante tem commits no PR
+- [x] Cada integrante tem commits no PR — Luccas `b4077f8`, Tulio `64b0e53`, Geliton `39b5ebf`, `036acfe` e `341e143`

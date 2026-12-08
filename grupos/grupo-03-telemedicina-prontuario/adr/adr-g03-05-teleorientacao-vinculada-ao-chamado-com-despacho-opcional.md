@@ -52,5 +52,5 @@ anteriores do mesmo `chamado_id`.
 
 - Diagrama de classes: `Teleorientacao.despacho_id [0..1]`, `desvio_sem_viatura` e multiplicidade `Prontuario 0..1 — 0..* Teleorientacao`.
 - UC-G03-01, fluxo alternativo FA-02.
-- DS-G03-03: ramo de desvio que leva a uma nova teleorientação.
-- Caso de teste (M3): registrar teleorientação com chamado válido e sem despacho.
+- DS-G03-01, ramo `sem viatura (FA-02)`, e DA-G03-03 (decisões do desvio sem viatura).
+- Caso de teste: CT-G03-16 (teleorientação com chamado válido e sem despacho).

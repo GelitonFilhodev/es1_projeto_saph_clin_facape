@@ -207,7 +207,7 @@ não uma trilha de auditoria: guarda só o necessário para reentregar sem dupli
 | `EstadoRecusa` | `RASCUNHO`, `ASSINADA`, `NAO_ASSINADA`, `REVOGADA` | ME-G03-03 |
 | `EstadoSincronizacao` | `PENDENTE`, `SINCRONIZADO` | ADR-G03-03 |
 | `EstadoEntrega` | `PENDENTE`, `ENTREGUE` | entrega de eventos a G6 |
-| `TipoEvento` | `TELEORIENTACAO_REGISTRADA`, `RECUSA_ASSINADA`, `PRONTUARIO_ACESSADO` | catálogo de eventos sensíveis de G3 |
+| `TipoEvento` | `TELEORIENTACAO_REGISTRADA`, `RECUSA_ASSINADA`, `PRONTUARIO_ACESSADO` | catálogo de eventos sensíveis de G3. **Ponto de alinhamento com G6:** `docs/arquitetura-modular.md` descreve o C5 com categorias (`REGULACAO`, `DESPACHO`, `DISPENSACAO`, `RESERVA`, `ACESSO`), não com nomes de evento. O G3 não altera o contrato unilateralmente; a compatibilização (campo categoria + nome do evento) deve ser acordada com o dono do G6. |
 | `ResultadoEvento` | `SUCESSO`, `NEGADO`, `ERRO` | contrato C5 |
 | `Papel` | `MEDICO_REGULADOR`, `EQUIPE_INTERVENCAO`, `EQUIPE_RECEPTORA` | nomes do glossário |
 | `DestinatarioTipo` | `EQUIPE`, `ACOMPANHANTE`, `SOLICITANTE` | |

@@ -103,9 +103,10 @@ Não. O modelo prova o desenho e a cobertura; a medição é alvo de implementa�
 limitação. CT-G03-07 e CT-G03-15 dizem isso explicitamente.
 *Evidência:* CT-G03-07, CT-G03-15, seção "Limitações" do README.
 
-**Por que 15 testes e não um por requisito?**
+**Por que 16 testes e não um por requisito?**
 Cada um dos 15 RF tem pelo menos um CT, e alguns requisitos compartilham teste (RF-G03-09 e RF-G03-10 em
-CT-G03-01/02). Os 8 RNF também têm CT associado, o que passa de 15 no total de vínculos.
+CT-G03-01/02). Os 8 RNF também têm CT associado, e o CT-16 cobre o desvio sem viatura do ADR-G03-05, o que
+passa de 16 no total de vínculos.
 *Evidência:* [`matriz-rastreabilidade.md`](../matriz-rastreabilidade.md).
 
 ## 5. Protótipos e usabilidade

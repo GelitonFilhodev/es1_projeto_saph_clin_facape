@@ -15,7 +15,7 @@
 ## Pré-condições
 
 - Usuário autenticado.
-- Para a `EquipeReceptora`, existe pré-admissão enviada para o atendimento.
+- Para a `EquipeReceptora`, existe pré-admissão **enviada ou confirmada** para o atendimento (o pedido já saiu do G3).
 
 ## Pós-condições
 
